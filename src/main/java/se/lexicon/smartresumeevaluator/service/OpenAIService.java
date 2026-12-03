@@ -2,6 +2,7 @@ package se.lexicon.smartresumeevaluator.service;
 
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.stereotype.Service;
+import se.lexicon.smartresumeevaluator.dto.ResumeEvaluationRequest;
 import se.lexicon.smartresumeevaluator.dto.ResumeEvaluationResponse;
 
 @Service
@@ -13,14 +14,7 @@ public class OpenAIService {
         this.chatClient = builder.build();
     }
 
-    public String processSimpleChatQuery(String query) {
-        return chatClient.prompt()
-                .user(query)
-                .call()
-                .content();
-    }
-
-    public ResumeEvaluationResponse processResumeQuery(String resume, String jobDescription) {
+    public ResumeEvaluationResponse processResumeQuery(ResumeEvaluationRequest userData) {
 
         String systemText = """
                 You are a senior technical recruiter reviewing a resume against a job description.
@@ -50,8 +44,8 @@ public class OpenAIService {
                                 {resume}
                                 </resume>
                                 """)
-                        .param("jobDescription", jobDescription)
-                        .param("resume", resume))
+                        .param("jobDescription", userData.jobDescription())
+                        .param("resume", userData.resume()))
                 .call()
                 .entity(ResumeEvaluationResponse.class);
     }
