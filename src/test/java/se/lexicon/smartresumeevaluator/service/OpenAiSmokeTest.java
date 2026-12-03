@@ -2,7 +2,6 @@ package se.lexicon.smartresumeevaluator.service;
 
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
-import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
@@ -13,17 +12,17 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 class OpenAiSmokeTest {
 
     @Autowired
-    ChatClient.Builder chatClientBuilder;
+    OpenAIService openAIService;
 
     @Disabled("live API call - run manually with OPENAI_API_KEY set")
     @Test
     void callsOpenAi() {
-        String answer = chatClientBuilder.build()
-                .prompt()
-                .system("You are a terse assistant.")
-                .user("Reply with exactly: OK")
-                .call()
-                .content();
+
+        String resume =  "Built a REST API using Java and Spring Boot.";
+
+        String jobDescription  = "Requires Spring Boot and Docker.";
+
+        String answer = openAIService.processResumeQuery(resume, jobDescription);
 
         System.out.println(">>> OpenAI answered: " + answer);
         assertNotNull(answer);
