@@ -15,7 +15,7 @@ public class ResumeEvaluationController {
     private final OpenAIService openAIService;
 
     @PostMapping("/resume-evaluations")
-    public ResumeEvaluationResponse processResumeQuery(@RequestBody @Valid ResumeEvaluationRequest userData) {
-        return openAIService.processResumeQuery(userData);
+    public ResumeEvaluationResponse processResumeQuery(@RequestBody @Valid ResumeEvaluationRequest request) {
+        return openAIService.processResumeQuery(request);
     }
 }

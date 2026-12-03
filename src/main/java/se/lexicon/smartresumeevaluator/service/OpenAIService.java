@@ -14,7 +14,7 @@ public class OpenAIService {
         this.chatClient = builder.build();
     }
 
-    public ResumeEvaluationResponse processResumeQuery(ResumeEvaluationRequest userData) {
+    public ResumeEvaluationResponse processResumeQuery(ResumeEvaluationRequest request) {
 
         String systemText = """
                 You are a senior technical recruiter reviewing a resume against a job description.
@@ -44,8 +44,8 @@ public class OpenAIService {
                                 {resume}
                                 </resume>
                                 """)
-                        .param("jobDescription", userData.jobDescription())
-                        .param("resume", userData.resume()))
+                        .param("jobDescription", request.jobDescription())
+                        .param("resume", request.resume()))
                 .call()
                 .entity(ResumeEvaluationResponse.class);
     }
