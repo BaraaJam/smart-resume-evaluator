@@ -4,9 +4,11 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import se.lexicon.smartresumeevaluator.dto.ResumeEvaluationResponse;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.NONE)
 class OpenAiSmokeTest {
@@ -18,14 +20,18 @@ class OpenAiSmokeTest {
     @Test
     void callsOpenAi() {
 
-        String resume =  "Built a REST API using Java and Spring Boot.";
+        String resume = "Built a REST API using Java and Spring Boot.";
 
-        String jobDescription  = "Requires Spring Boot and Docker.";
+        String jobDescription = "Requires Spring Boot and Docker.";
 
-        String answer = openAIService.processResumeQuery(resume, jobDescription);
+        ResumeEvaluationResponse answer = openAIService.processResumeQuery(resume, jobDescription);
 
         System.out.println(">>> OpenAI answered: " + answer);
         assertNotNull(answer);
-        assertFalse(answer.isBlank());
+        assertTrue(answer.score() >= 0 && answer.score() <= 100);
+        assertNotNull(answer.strengths());
+        assertNotNull(answer.missingSkills());
+        assertNotNull(answer.feedback());
+        assertFalse(answer.feedback().isBlank());
     }
 }
